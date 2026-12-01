@@ -95,7 +95,7 @@ Open only the files whose row the task matches, usually one or two. Each file's 
 | sandboxes.md | testing a release or purchase privately, preview, pin, promote, deploy status | sandbox |
 | landing-pages.md | the landing page (the service at `/`), data-yard, window.yard, ownership, custom domain | init --page |
 | services.md | hosted backend, server code (_service.ts/_service.js, _server/, TypeScript), static services, routes, files, secrets, logs | service |
-| yard-auth.md | sign-in, X-Yard-* headers, gating by tier, guests, OIDC in external apps, project accounts, their sign-in page and deleting one | |
+| yard-auth.md | sign-in, X-Yard-* headers, gating by tier, guests, OIDC in external apps, project accounts, their sign-in page and deleting one, signing users in to the project's own desktop, mobile or command-line app (Continue in the app) | |
 | database.md | SQL, env.DB, migrations, a failed migration | db |
 | rooms.md | WebSockets, realtime, presence, multiplayer, room storage, alarms | service init --realtime |
 | local-dev.md | running locally, personas, the control panel, dev --json events | dev |
