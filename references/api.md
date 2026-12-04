@@ -13,13 +13,13 @@ The endpoint reference is online and generated from the API, so this file names 
 
 ## Addressing
 
-Base `https://api.yard.sh`. Integration endpoints address a project as `/v1/projects/{username}/{slug}/…`, where `username` is the owning **team's** username (`yard team --json` `.active_team.username`), which routinely differs from the signed-in user's. Management endpoints take the project UUID, `/v1/projects/{id}/…` (`yard projects show <slug> --json | jq -r .id`).
+Base `https://api.yard.sh`. Integration endpoints name a project by the owning **team's** username (`yard team --json` `.active_team.username`), which routinely differs from the signed-in user's, and the project's slug. Management endpoints name it by its UUID (`yard projects show <slug> --json | jq -r .id`). Each endpoint's address is on its docs page.
 
 ## Credentials
 
 - **API key** (`Authorization: Bearer yard_...`): a team credential, Pro only (a Basic team's keys answer `403 upgrade_required`). `yard keys create [name] --scopes <csv> [--expires-in-days 7|30|60|90|365] --json` prints the secret once (`.key`); without `--scopes` it prints the scope catalog; `yard keys list` shows prefixes only. Keys survive their creator leaving; up to 100 per team. A key reaches exactly the endpoints its scopes allow (`403 insufficient_scope` otherwise; endpoints outside the reference answer `401`), and scopes do not imply one another. Integration scopes (`metadata:read`, `licenses:validate`, `licenses:activate`) are safe to ship inside an app (every install shares the key and its rate limit, so validate once at launch and keep the answer). Management scopes (`projects:*`, `releases:*`, `sandboxes:*`, `services:*`, `secrets:write`, `db:query`, `users:read`, `subscriptions:*`, `transactions:*`, `coupons:*`, `products:read`, `products:fulfill`) act on the team's account and users: keep such keys on servers the team controls; `releases:read` downloads every file in a public channel without a purchase, so a shipped app updates with the user's license key instead (updates.md). No key can manage API keys, the team, its plan, payouts, custom domains, project media, the webhook secret or the GitHub App install: those are session-only.
-- **License key** (`Authorization: Bearer <license key>` or `?license_key=`): the user's own credential for the `/v1/updates/…` endpoints (updates.md).
-- **Yard Auth access token**: one user of one project, from an external app's OpenID Connect sign-in; reaches the three `/v1/yard-auth/…` endpoints (yard-auth.md).
+- **License key** (`Authorization: Bearer <license key>` or `?license_key=`): the user's own credential for the update endpoints (updates.md).
+- **Yard Auth access token**: one user of one project, from an external app's OpenID Connect sign-in; reaches the three Yard Auth endpoints (yard-auth.md, External apps).
 
 ## The `sandbox` parameter
 
@@ -31,4 +31,4 @@ Every write to a release's contents says what it was based on: `If-Match: "<vers
 
 ## Errors
 
-Every error is `{ error, error_code, error_id }` (the page-route `__yard/*` refusals carry no `error_id`). Branch on `error_code`, never on the text. Common: `unauthorized` (401), `insufficient_scope` (403), `upgrade_required` and the `*_limit_reached` codes (the team's plan), `subscription_inactive` (402: the team's own Yard plan lapsed, so its keys stop working), `stale_base` (412), `base_required` (428), `rate_limited` (429). License validation answers `200` with `valid: false` and its own codes (license-keys.md); the update endpoints use 400/403/404 (updates.md). The full conventions and the `*_limit_reached` list are on the Error Handling page.
+Every error carries `error`, `error_code` and `error_id` (the edge's own refusals on a project's pages carry no `error_id`). Branch on `error_code`, never on the text. Common: `unauthorized` (401), `insufficient_scope` (403), `upgrade_required` and the `*_limit_reached` codes (the team's plan), `subscription_inactive` (402: the team's own Yard plan lapsed, so its keys stop working), `stale_base` (412), `base_required` (428), `rate_limited` (429). License validation answers `200` with `valid: false` and its own codes (license-keys.md); the update endpoints use 400/403/404 (updates.md). The full conventions and the `*_limit_reached` list are on the Error Handling page.
