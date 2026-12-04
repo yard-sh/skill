@@ -42,7 +42,7 @@ Each entry of `services` in `.yard/settings.json` is the whole declaration; a ch
 ```
 
 - `dir`: the bundle directory (directories never nest). `name`: 1-30 lowercase letters, digits and inner hyphens, unique in the release.
-- `url`: default `/<name>`; up to 64 characters of lowercase `/`-separated segments of letters, digits and `._-`, no trailing slash, unique; `/` takes the whole site; the longest match wins; `/__yard` and `/@...` are reserved.
+- `url`: default `/<name>`; up to 64 characters of lowercase `/`-separated segments of letters, digits and `._-`, no trailing slash, unique; `/` takes the whole site; the longest match wins, so a `url` inside another's (`/api/login` inside `/api`) takes that part of the outer service, its files there included (`yard service check` and `yard dev` warn); `/__yard` and `/@...` are reserved.
 - `access`: `public` (default), `authenticated` (sign-in required, with a yard account or a project account), `users` (people who hold one of the project's tiers, by a purchase, a subscription or a trial; a product bought on its own does not count): a complete paywall with no code, or `team` (members of the owning team only) (yard-auth.md). The service a project accounts sign-in page falls under must be `public`, or the settings file is refused (yard-auth.md).
 - `database_access`: binds `env.DB`; the release's migrations create the database (a service flagged before the first migration is redeployed with `env.DB` once it exists). `rooms`: rooms.md.
 
