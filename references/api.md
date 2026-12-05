@@ -1,6 +1,6 @@
 # REST API
 
-For shipped software and automation: validating licenses, serving updates, managing a user's existing subscription (named by their project user id, never by email), reading and fulfilling products, Yard Auth in external apps, publishing from CI. An agent managing the team's own catalog uses Yard's MCP server or the CLI instead; never create a project over HTTP.
+For shipped software and automation: validating licenses, serving updates, managing a user's existing subscription (named by their project user id, never by email), reading and fulfilling products, Yard Auth in apps outside yard, publishing from CI. An agent managing the team's own catalog uses Yard's MCP server or the CLI instead; never create a project over HTTP.
 
 ## Where the reference lives
 
@@ -19,7 +19,7 @@ Base `https://api.yard.sh`. Integration endpoints name a project by the owning *
 
 - **API key** (`Authorization: Bearer yard_...`): a team credential, Pro only (a Basic team's keys answer `403 upgrade_required`). `yard keys create [name] --scopes <csv> [--expires-in-days 7|30|60|90|365] --json` prints the secret once (`.key`); without `--scopes` it prints the scope catalog; `yard keys list` shows prefixes only. Keys survive their creator leaving; up to 100 per team. A key reaches exactly the endpoints its scopes allow (`403 insufficient_scope` otherwise; endpoints outside the reference answer `401`), and scopes do not imply one another. Integration scopes (`metadata:read`, `licenses:validate`, `licenses:activate`) are safe to ship inside an app (every install shares the key and its rate limit, so validate once at launch and keep the answer). Management scopes (`projects:*`, `releases:*`, `sandboxes:*`, `services:*`, `secrets:write`, `db:query`, `users:read`, `subscriptions:*`, `transactions:*`, `coupons:*`, `products:read`, `products:fulfill`) act on the team's account and users: keep such keys on servers the team controls; `releases:read` downloads every file in a public channel without a purchase, so a shipped app updates with the user's license key instead (updates.md). No key can manage API keys, the team, its plan, payouts, custom domains, project media, the webhook secret or the GitHub App install: those are session-only.
 - **License key** (`Authorization: Bearer <license key>` or `?license_key=`): the user's own credential for the update endpoints (updates.md).
-- **Yard Auth access token**: one user of one project, from an external app's OpenID Connect sign-in; reaches the three Yard Auth endpoints (yard-auth.md, External apps).
+- **Yard Auth access token**: one user of one project, from an app's OpenID Connect sign-in at the project's own sign-in address; reaches the three Yard Auth endpoints (yard-auth.md, Apps).
 
 ## The `sandbox` parameter
 

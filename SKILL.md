@@ -29,7 +29,8 @@ metadata:
 description: >-
   Yard sells, licenses, distributes and hosts software. Use whenever the user mentions Yard or the yard CLI:
   projects, pricing, license keys, releases and updates, sandboxes, hosted services and databases, yard dev,
-  landing pages, Yard Auth sign-in, realtime rooms, templates, coupons, users or sales, and products sold on top
+  landing pages, Yard Auth sign-in (for hosted services, and for websites, desktop or phone apps and devices outside
+  yard through OpenID Connect), realtime rooms, templates, coupons, users or sales, and products sold on top
   of a tier (add-ons, DLC, consumables, in-app purchases, add-on subscriptions, fulfillment).
 ---
 
@@ -42,7 +43,7 @@ Install: `curl -fsSL https://cli.yard.sh | sh` (Windows: `irm https://cli.yard.s
 ## Ground rules
 
 - **Read the docs, not memory.** Every page of https://docs.yard.sh is Markdown at its URL plus `.md`; https://docs.yard.sh/llms.txt lists them all with one-line descriptions and names a search endpoint. Each reference file below names the pages that hold the detail: fetch a page before quoting a shape, limit or endpoint the file does not show. The REST API reference is online only (api.md).
-- **Manage with the MCP server or the CLI, integrate with the API.** Projects, pricing, products, releases, pages, services, coupons, users and sales are management work: Yard's MCP tools when connected, otherwise the CLI. The REST API is for shipped software (license validation, updates, subscriptions, products, Yard Auth in external apps). Never create a project over HTTP.
+- **Manage with the MCP server or the CLI, integrate with the API.** Projects, pricing, products, releases, pages, services, coupons, users and sales are management work: Yard's MCP tools when connected, otherwise the CLI. The REST API is for shipped software (license validation, updates, subscriptions, products, Yard Auth in apps outside yard). Never create a project over HTTP.
 - **Non-interactive only.** `--json` (result on stdout; messages and errors on stderr) and `--spec <file|->` (JSON input). Never pipe answers into a prompt. Commands that delete or overwrite take `--yes`; a run without it previews the question. Bare `yard init` is for humans.
 - **Teams own everything.** Projects, coupons, API keys and payouts belong to a team; the CLI acts as the active team (`yard team --json` `.active_team`), shared with the dashboard. Projects live at `https://<team>.yard.sh/<slug>/`.
 - **Check entitlements, never assume them.** Read `yard me --json` `.team_permissions` before proposing a feature (`.permissions` is the user's own and gates nothing on a project). Plan-dependent: license keys and activations, services (a landing page is one), Yard Auth, rooms, coupons, seat pricing, trials, tier and product counts, extra sandboxes and channels, API keys and webhooks (Pro). Never quote a plan's features from memory.
@@ -95,7 +96,7 @@ Open only the files whose row the task matches, usually one or two. Each file's 
 | sandboxes.md | testing a release or purchase privately, preview, pin, promote, deploy status | sandbox |
 | landing-pages.md | the landing page (the service at `/`), data-yard, window.yard, ownership, custom domains | init --page |
 | services.md | hosted backend, server code (_service.ts/_service.js, _server/, TypeScript), static services, routes, files, secrets, logs, custom domains for a path or a redirect | service |
-| yard-auth.md | sign-in, X-Yard-* headers, gating by tier, guests, OIDC in external apps, project accounts, their sign-in page and deleting one, signing users in to the project's own desktop, mobile or command-line app (Continue in the app), a project account's second step (authenticator apps, passkeys, recovery codes, the security email) | |
+| yard-auth.md | sign-in, X-Yard-* headers, gating by tier, guests, apps outside yard (a website hosted elsewhere, a desktop or phone app, a device with no browser) signing in with OpenID Connect at the project's own sign-in address, project accounts, their sign-in page and deleting one, a project account's second step (authenticator apps, passkeys, recovery codes, the security email) | |
 | database.md | SQL, env.DB, migrations, a failed migration | db |
 | rooms.md | WebSockets, realtime, presence, multiplayer, room storage, alarms | service init --realtime |
 | local-dev.md | running locally, personas, the control panel, dev --json events | dev |
