@@ -93,8 +93,8 @@ Open only the files whose row the task matches, usually one or two. Each file's 
 | releases.md | publishing a version, channels, rollback, download buttons, download access, public files, storage, GitHub sync | releases, channels, github |
 | updates.md | an app's updater, the update endpoints, beta channels | |
 | sandboxes.md | testing a release or purchase privately, preview, pin, promote, deploy status | sandbox |
-| landing-pages.md | the landing page (the service at `/`), data-yard, window.yard, ownership, custom domain | init --page |
-| services.md | hosted backend, server code (_service.ts/_service.js, _server/, TypeScript), static services, routes, files, secrets, logs | service |
+| landing-pages.md | the landing page (the service at `/`), data-yard, window.yard, ownership, custom domains | init --page |
+| services.md | hosted backend, server code (_service.ts/_service.js, _server/, TypeScript), static services, routes, files, secrets, logs, custom domains for a path or a redirect | service |
 | yard-auth.md | sign-in, X-Yard-* headers, gating by tier, guests, OIDC in external apps, project accounts, their sign-in page and deleting one, signing users in to the project's own desktop, mobile or command-line app (Continue in the app), a project account's second step (authenticator apps, passkeys, recovery codes, the security email) | |
 | database.md | SQL, env.DB, migrations, a failed migration | db |
 | rooms.md | WebSockets, realtime, presence, multiplayer, room storage, alarms | service init --realtime |
