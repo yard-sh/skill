@@ -21,7 +21,7 @@ The skill is deliberately short. Each file holds the facts an agent needs to pic
   - `sandboxes.md`: sandboxes, what serves where, simulated commerce
   - `landing-pages.md`: landing pages and `window.yard`
   - `services.md`: hosted services, the runtime, the bundle, settings, secrets, logs
-  - `yard-auth.md`: sign-in headers, gated requests, the `__yard/*` endpoints, guests, apps outside yard (OpenID Connect at the project's own sign-in address), project accounts and their sign-in page, a project account's second step (authenticator apps and passkeys)
+  - `yard-auth.md`: sign-in headers, gated requests, the `__yard/*` endpoints, guests, clients outside yard (OpenID Connect at the project's own sign-in address), Bearer tokens at services, project accounts and their pages, on yard or on the team's own site, a project account's second step (authenticator apps and passkeys)
   - `database.md`: Yard DB and migrations
   - `rooms.md`: realtime rooms
   - `local-dev.md`: `yard dev`, personas, the control panel

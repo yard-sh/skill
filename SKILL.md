@@ -96,7 +96,7 @@ Open only the files whose row the task matches, usually one or two. Each file's 
 | sandboxes.md | testing a release or purchase privately, preview, pin, promote, deploy status | sandbox |
 | landing-pages.md | the landing page (the service at `/`), data-yard, window.yard, ownership, custom domains | init --page |
 | services.md | hosted backend, server code (_service.ts/_service.js, _server/, TypeScript), static services, routes, files, secrets, logs, custom domains for a path or a redirect | service |
-| yard-auth.md | sign-in, X-Yard-* headers, gating by tier, guests, apps outside yard (a website hosted elsewhere, a desktop or phone app, a device with no browser) signing in with OpenID Connect at the project's own sign-in address, project accounts, their sign-in page and deleting one, a project account's second step (authenticator apps, passkeys, recovery codes, the security email) | |
+| yard-auth.md | sign-in, X-Yard-* headers, gating by tier, guests, clients outside yard (a website hosted elsewhere, a desktop or phone app, a device with no browser) signing in with OpenID Connect at the project's own sign-in address, Bearer tokens at services, how long sign-in lasts, project accounts, their sign-in, authorize and device pages, sign-in pages on the team's own site, the bot check, deleting an account, a project account's second step (authenticator apps, passkeys, recovery codes, the security email) | |
 | database.md | SQL, env.DB, migrations, a failed migration | db |
 | rooms.md | WebSockets, realtime, presence, multiplayer, room storage, alarms | service init --realtime |
 | local-dev.md | running locally, personas, the control panel, dev --json events | dev |
