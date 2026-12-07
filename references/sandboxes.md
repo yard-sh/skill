@@ -1,6 +1,6 @@
 # Sandboxes
 
-A sandbox is an optional private copy of the project at `https://<team>.yard.sh/<slug>/@<name>/`: its own page, services, database, secrets, rooms and simulated commerce, serving whatever release it points at. Docs: https://docs.yard.sh/v1/platform/sandboxes/overview.md. A project starts with none; `max_sandboxes` caps them (Basic 1, Pro 10; `403 sandbox_limit_reached`). Code never goes to a sandbox: it goes to a release, and the sandbox is pointed at the release.
+A sandbox is an optional private copy of the project at `https://<team>.yard.sh/<slug>/@<name>/`, and on any domains added for it: its own page, services, database, secrets, rooms, simulated commerce, users and sign-in, serving whatever release it points at. Docs: https://docs.yard.sh/v1/platform/sandboxes/overview.md. A project starts with none; `max_sandboxes` caps them (Basic 1, Pro 10; `403 sandbox_limit_reached`). Code never goes to a sandbox: it goes to a release, and the sandbox is pointed at the release.
 
 ## What serves where
 
@@ -26,13 +26,23 @@ Promotion (`yard sandbox promote preview`) pins the project to what the sandbox 
 
 ## Visibility and commerce
 
-- Private (the default) admits only members of the owning team, any role, by the team access signing in gives their browser, which survives signing out on the project and ends within a minute of signing out at yard.sh (yard-auth.md); everyone else gets a Team only page. `yard sandbox visibility public --sandbox <name>` opens it to anyone with the URL, but only while the project itself is public and past draft. Without `--sandbox`, `visibility private` hides the project itself from strangers (the launch stage is separate, projects.md).
+- Private (the default) admits only members of the owning team, any role, by the team access signing in gives their browser, which survives signing out on the project and ends within a minute of signing out at yard.sh (yard-auth.md); everyone else gets a Team only page. `yard sandbox visibility public --sandbox <name>` opens it to anyone with the URL, but only while the project itself is public and past draft. Visibility holds on its domains too. Without `--sandbox`, `visibility private` hides the project itself from strangers (the launch stage is separate, projects.md).
 - Commerce is simulated: checkouts, trials, subscriptions (renewing on schedule), license keys, coupon redemptions and gifts all happen, no card is charged, no money moves, and amounts are computed as a real sale's would be. The team's books (`yard users`, `yard transactions`, earnings, payouts) never include it; a sandbox's commerce is on that sandbox's dashboard pages. Payout setup is not required.
 - A sandbox's license keys validate only when the request names the sandbox (license-keys.md). Consumables bought there are fulfilled there and refunded after 3 days unfulfilled, like real ones.
-- `yard sandbox delete <name> [--yes]` removes its files, database, secrets, rooms and all of its commerce at once. Releases belong to the project and survive.
+- `yard sandbox delete <name> [--yes]` removes its files, database, secrets, rooms, users, sign-in settings, clients, custom domains and all of its commerce at once. Releases belong to the project and survive.
+
+## Sign-in
+
+A sandbox is a full copy of the project's sign-in, so test sign-in there exactly as it runs in production, with users that never mix with the real ones. Docs: https://docs.yard.sh/v1/platform/sandboxes/overview.md, section Sign-in in a sandbox, and https://docs.yard.sh/v1/platform/services/yard-auth.md, section In a sandbox.
+
+- Its own users: each user is the project's or one sandbox's, with an id of its own there, so the same person in the project and in a sandbox is two users. `yard users list --project <slug> --sandbox <name>` and `yard users show` with `--sandbox` read a sandbox's.
+- Its own settings, on its own Authentication page in the dashboard: the Project Accounts switch, the sender, the sign-in and security emails, the second-step switches, Google's switch, Session Length, the bot check, Sign in required for purchases, its sign-in pages and its clients, with a sign-in address of its own that a rename never changes. A new sandbox starts from a copy of the project's settings and emails, with project accounts off, its sign-in pages on yard and no clients.
+- Its own domains: the user adds one for the sandbox on the Domains page, picking the sandbox under the project. Project accounts in a sandbox need one Active at `/`, its sign-in domain, where its sign-in page, passkeys and Google work; its `yard.sh` address and its other domains send visitors there. Mail goes from that domain once it can send, and from the project's until then.
+- Shared with the project: the limits on sign-in mail, and the one Google client (each has its own switch).
+- `yard sandbox list` says whether each one's Project Accounts switch is on (`ACCOUNTS`, `project_accounts_enabled` in `--json`); project accounts are on only while the switch is on and the team's plan includes them (`.team_permissions.project_accounts`). Nothing but the dashboard turns the switch on: tell the user where it is (yard-auth.md).
 
 ## Commands
 
-`visibility`, `channel`, `rollback`, `pin` and `unpin` act on the project itself unless `--sandbox <name>`; `create <name>` (2-60 letters, digits and hyphens, starting with a letter), `rename <name> <new-name>` (URLs change), `delete <name>` and `promote <from> [--to <sandbox>]` name the sandbox. All take `--project`, `--dir` and `--json`; a release is a tag or UUID.
+`visibility`, `channel`, `rollback`, `pin` and `unpin` act on the project itself unless `--sandbox <name>`; `create <name>` (2-60 letters, digits and hyphens, starting with a letter), `rename <name> <new-name>` (its `yard.sh` URLs change; its users, domains and sign-in address stay), `delete <name>` and `promote <from> [--to <sandbox>]` name the sandbox. All take `--project`, `--dir` and `--json`; a release is a tag or UUID.
 
-`yard sandbox list --json`: `{ project: {...}, sandboxes: [...] }`, each with `slug`, `visibility`, `channel`, `pinned_release_id`, `rollback_release_id`, `serving_release`, `releases`, `deploy_status` (`up_to_date`, `queued`, `deploying`, `failed`), `deploy_error`, `page_url` and `services[] { name, url }`. `rollback`, `pin`, `unpin` and `promote` answer `{ release_id, version, action, artifacts }` plus `"project": "<slug>"` or `"sandbox": "<name>"`.
+`yard sandbox list --json`: `{ project: {...}, sandboxes: [...] }`, each with `slug`, `visibility`, `channel`, `pinned_release_id`, `rollback_release_id`, `serving_release`, `releases`, `deploy_status` (`up_to_date`, `queued`, `deploying`, `failed`), `deploy_error`, `page_url`, `services[] { name, url }` and `project_accounts_enabled`. `rollback`, `pin`, `unpin` and `promote` answer `{ release_id, version, action, artifacts }` plus `"project": "<slug>"` or `"sandbox": "<name>"`.
