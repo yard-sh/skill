@@ -88,7 +88,7 @@ Open only the files whose row the task matches, usually one or two. Each file's 
 | project-files.md | settings.json keys, pushing or pulling files, sync conflicts, what a draft holds | push, pull, status, ls, init --page |
 | pricing.md | tiers, prices, one-time vs subscription, seats, trials, gifts | projects tiers |
 | coupons.md | discount codes, generating, deactivating, redemptions | coupons |
-| products.md | add-ons, DLC, consumables, add-on subscriptions, holdings, fulfillment, giving a product to a user | projects products |
+| products.md | add-ons, DLC, consumables, add-on subscriptions, holdings, fulfillment, giving a product to a user | projects products, users products |
 | checkout.md | buy or trial links, pay.yard.sh parameters, return_to, the payouts gate, price order, buying with a project account or signed out, sign in required for purchases | |
 | license-keys.md | license keys, device activations, validating a key from shipped software | projects edit |
 | releases.md | publishing a version, channels, rollback, download buttons, download access, public files, storage, GitHub sync | releases, channels, github |
@@ -96,12 +96,12 @@ Open only the files whose row the task matches, usually one or two. Each file's 
 | sandboxes.md | testing a release or purchase privately, preview, pin, promote, deploy status | sandbox |
 | landing-pages.md | the landing page (the service at `/`), data-yard, window.yard, ownership, custom domains | init --page |
 | services.md | hosted backend, server code (_service.ts/_service.js, _server/, TypeScript), static services, routes, files, secrets, logs, custom domains for a path or a redirect | service |
-| yard-auth.md | sign-in, X-Yard-* headers, gating by tier, guests, clients outside yard (a website hosted elsewhere, a desktop or phone app, a device with no browser) signing in with OpenID Connect at the project's own sign-in address, Bearer tokens at services, how long sign-in lasts, project accounts, their sign-in, authorize and device pages, sign-in pages on the team's own site, the bot check, deleting an account, a project account's second step (authenticator apps, passkeys, recovery codes, the security email) | |
+| yard-auth.md | sign-in, X-Yard-* headers, gating by tier, guests, clients outside yard (a website hosted elsewhere, a desktop or phone app, a device with no browser) signing in with OpenID Connect at the project's own sign-in address, Bearer tokens at services, how long sign-in lasts, project accounts, creating users and inviting them, their sign-in, authorize and device pages, sign-in pages on the team's own site, the bot check, deleting an account, a project account's second step (authenticator apps, passkeys, recovery codes, the security email) | |
 | database.md | SQL, env.DB, migrations, a failed migration | db |
 | rooms.md | WebSockets, realtime, presence, multiplayer, room storage, alarms | service init --realtime |
 | local-dev.md | running locally, personas, the control panel, dev --json events | dev |
 | webhooks.md | being notified of sales or renewals, X-Yard-Signature, event_id | |
 | api.md | the REST reference, API keys and scopes, the sandbox parameter, conditional writes, errors | keys |
-| sales.md | users, transactions, receipt addresses, refunds, extending a trial, the subscription API's user id | users, transactions |
+| sales.md | users, creating and inviting users, transactions, receipt addresses, refunds, extending a trial, the subscription API's user id | users, transactions |
 | templates.md | a template repository, the Create in Yard button | |
 | troubleshooting.md | an error code or refusal message you do not recognise | |
