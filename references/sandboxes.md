@@ -33,7 +33,7 @@ Promotion (`yard sandbox promote preview`) pins the project to what the sandbox 
 
 ## Sign-in
 
-A sandbox is a full copy of the project's sign-in, so test sign-in there exactly as it runs in production, with users that never mix with the real ones. Docs: https://docs.yard.sh/v1/platform/sandboxes/overview.md, section Sign-in in a sandbox, and https://docs.yard.sh/v1/platform/services/yard-auth.md, section In a sandbox.
+A sandbox is a full copy of the project's sign-in, so test sign-in there exactly as it runs in production, with users that never mix with the real ones. Docs: https://docs.yard.sh/v1/platform/authentication/sandboxes-and-testing.md, section Sandboxes.
 
 - Its own users: each user is the project's or one sandbox's, with an id of its own there, so the same person in the project and in a sandbox is two users. `yard users list --project <slug> --sandbox <name>` and `yard users show` with `--sandbox` read a sandbox's.
 - Its own settings, on its own Authentication page in the dashboard: the Project Accounts switch, the sender, the sign-in and security emails, the second-step switches, Google's switch, the sign-in limits, the bot check, Sign in required for purchases, its sign-in pages and its clients (also `yard clients --sandbox <name>`), with a sign-in address of its own that a rename never changes. A new sandbox starts from a copy of the project's settings and emails, with project accounts off, its sign-in pages on yard and no clients.
