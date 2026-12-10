@@ -101,7 +101,7 @@ Open only the files whose row the task matches, usually one or two. Each file's 
 | rooms.md | WebSockets, realtime, presence, multiplayer, room storage, alarms | service init --realtime |
 | local-dev.md | running locally, personas, the control panel, dev --json events | dev |
 | webhooks.md | being notified of sales or renewals, X-Yard-Signature, event_id | |
-| api.md | the REST reference, API keys and scopes, the sandbox parameter, conditional writes, errors | keys |
+| api.md | the REST reference, API keys and scopes, the sandbox parameter, sending a project's custom notifications (emails) to its users, conditional writes, errors | keys |
 | sales.md | users, creating and inviting users, transactions, receipt addresses, refunds, extending a trial, the subscription API's user id | users, transactions |
 | templates.md | a template repository, the Create in Yard button | |
 | troubleshooting.md | an error code or refusal message you do not recognise | |
