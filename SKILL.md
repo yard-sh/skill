@@ -43,7 +43,7 @@ Install: `curl -fsSL https://cli.yard.sh | sh` (Windows: `irm https://cli.yard.s
 ## Ground rules
 
 - **Read the docs, not memory.** Every page of https://docs.yard.sh is Markdown at its URL plus `.md`; https://docs.yard.sh/llms.txt lists them all with one-line descriptions and names a search endpoint. Each reference file below names the pages that hold the detail: fetch a page before quoting a shape, limit or endpoint the file does not show. The REST API reference is online only (api.md).
-- **Manage with the MCP server or the CLI, integrate with the API.** Projects, pricing, products, releases, pages, services, coupons, users and sales are management work: Yard's MCP tools when connected, otherwise the CLI. Clients outside yard are the exception: the MCP server only lists them, a new return or sign-out address is the user's to add in their own terminal or on the dashboard, and other `yard clients` changes run only when the user asked for that exact change (yard-auth.md). The REST API is for shipped software (license validation, updates, subscriptions, products, Yard Auth in apps outside yard). Never create a project over HTTP.
+- **Manage with the MCP server or the CLI, integrate with the API.** Projects, pricing, products, releases, pages, services, coupons, users, sales and notifications are management work: Yard's MCP tools when connected, otherwise the CLI. Clients outside yard are the exception: the MCP server only lists them, a new return or sign-out address is the user's to add in their own terminal or on the dashboard, and other `yard clients` changes run only when the user asked for that exact change (yard-auth.md). The REST API is for shipped software (license validation, updates, subscriptions, products, Yard Auth in apps outside yard). Never create a project over HTTP.
 - **Non-interactive only.** `--json` (result on stdout; messages and errors on stderr) and `--spec <file|->` (JSON input). Never pipe answers into a prompt. Commands that delete or overwrite take `--yes`; a run without it previews the question. Bare `yard init` is for humans.
 - **Teams own everything.** Projects, coupons, API keys and payouts belong to a team; the CLI acts as the active team (`yard team --json` `.active_team`), shared with the dashboard. Projects live at `https://<team>.yard.sh/<slug>/`.
 - **Check entitlements, never assume them.** Read `yard me --json` `.team_permissions` before proposing a feature (`.permissions` is the user's own and gates nothing on a project). Plan-dependent: license keys and activations, services (a landing page is one), Yard Auth, rooms, coupons, seat pricing, trials, tier and product counts, extra sandboxes and channels, API keys and webhooks (Pro). Never quote a plan's features from memory.
@@ -74,7 +74,7 @@ Then cover what the project type needs:
 When Yard's MCP tools are connected (`https://mcp.yard.sh/`), manage through them; they need no CLI install or `yard login`. The user approved them for one team, which sees each change as yours. `whoami` names the team and what its plan includes; connecting needs `.team_permissions.agent_access`. `yard dev` still needs the CLI. Overview: https://docs.yard.sh/v1/platform/getting-started/mcp-server.md (or `read_yard_docs` with topic `getting-started/mcp-server`; it reads the Platform pages, and the REST reference is fetched from docs.yard.sh).
 
 - Every change takes an optional `note`, a short summary the team reads beside the change.
-- A change to something that exists passes the `base_hash` you read for it (a file's `content_hash`, or one of the release's `versions` from `get_release`). `stale_base` means it changed since: read it again and redo the change.
+- A change to something that exists passes the `base_hash` you read for it (a file's `content_hash`, or one of the release's `versions` from `get_release`); a notification passes its `version` as `base_version`. `stale_base` means it changed since: read it again and redo the change.
 - Text files go inline with `write_file`. Binary files, text over about 1 MB, product icons and release downloads go through `create_upload_link`: `PUT` the bytes to the link, then `finalize_upload`. A release download is added in the background, so poll `get_upload` until it is `done` or `failed`.
 
 ## References
@@ -83,7 +83,7 @@ Open only the files whose row the task matches, usually one or two. Each file's 
 
 | File | Open when the task mentions | Commands |
 | --- | --- | --- |
-| cli.md | installing, signing in, sessions, `--json`/`--spec`/`--yes`, exit codes, the active team | login, logout, me, team, update, skill, uninstall |
+| cli.md | installing, signing in, sessions, `--json`/`--spec`/`--yes`, exit codes, the active team, editing a project's emails (notifications) | login, logout, me, team, notifications, update, skill, uninstall |
 | projects.md | creating or linking a project, the init spec, slug, launch stage, project limits | init, projects, projects show/edit |
 | project-files.md | settings.json keys, pushing or pulling files, sync conflicts, what a draft holds | push, pull, status, ls, init --page |
 | pricing.md | tiers, prices, one-time vs subscription, seats, trials, gifts | projects tiers |

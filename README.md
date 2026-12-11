@@ -8,7 +8,7 @@ The skill is deliberately short. Each file holds the facts an agent needs to pic
 
 - `SKILL.md`: the entry point loaded into the agent's context: ground rules, the first steps of a new project, the MCP server, and a table of which reference to open for each task.
 - `references/`, one file per feature, opened on demand:
-  - `cli.md`: install, sign-in, conventions (`--json`, `--spec`, `--yes`, exit codes), account and team, maintenance
+  - `cli.md`: install, sign-in, conventions (`--json`, `--spec`, `--yes`, exit codes), account and team, notifications, maintenance
   - `projects.md`: creating and linking a project, the `init` spec, project settings, launch stages
   - `project-files.md`: `.yard/settings.json`, push, pull, status and the three-way sync rules
   - `pricing.md`: tiers, tier keys, seats, volume brackets, trials, gifts

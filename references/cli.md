@@ -1,6 +1,6 @@
 # The yard CLI
 
-The tool itself: install, sign-in, the conventions every command follows, account and team, maintenance. Every command, grouped by feature: https://docs.yard.sh/v1/platform/getting-started/yard-cli/commands.md. Install, sign-in, updating: https://docs.yard.sh/v1/platform/getting-started/yard-cli.md. Each feature's own commands are in that feature's reference file (SKILL.md table).
+The tool itself: install, sign-in, the conventions every command follows, account and team, notifications, maintenance. Every command, grouped by feature: https://docs.yard.sh/v1/platform/getting-started/yard-cli/commands.md. Install, sign-in, updating: https://docs.yard.sh/v1/platform/getting-started/yard-cli.md. Each feature's own commands are in that feature's reference file (SKILL.md table).
 
 ## Install and sign in
 
@@ -24,6 +24,14 @@ The tool itself: install, sign-in, the conventions every command follows, accoun
 - `yard me --json`: `.team` (`id`, `username`, `role`; `null` with no team), `.team_permissions` (the active team's entitlement: booleans carry `granted`, limits carry `limit` or `unlimited`; `null` with no team) and `.permissions` (the user's own, account-level only). Check `.team_permissions.<name>.granted` before promising a feature; `plan` is a display label.
 - `yard team [--json]`: the team the CLI acts as. `.active_team.username` is the segment projects live under (`https://<username>.yard.sh/<slug>`); it is a team username, not the user's. `yard team use <username> [--json]` switches; its `--json` is what `yard team --json` prints after the switch. The choice is stored on the account and shared with the dashboard, so re-check it rather than trusting an earlier answer. `owner` and `admin` run every project command; payouts and billing are owner-only (`403 not_team_owner`).
 - No team: every team command fails with `403 no_team`. Not a plan problem: send the user to https://yard.sh/finish, then `yard team`.
+
+## Notifications
+
+- `yard notifications [list] | show <id> | create <key> --name N | update <id> | rm <key> | preview <id> [--out F.html] | test <id> | history | sender`, on the project or, with `--sandbox`, a sandbox. `<id>` is a System id (`project_sign_in`, `project_invitation`, `project_security`, ...), a custom key, or `base` (the base template).
+- Parts go by file: `--html F|-`, `--text F|-`, `--subject S`; `show <id> --html` prints one part raw, `--starter` yard's own. A custom notification's values: `--value name=desc` (repeat; replaces the list), `--add-value`, `--remove-value name`. Parts and values are checked together in one save; a refusal prints each problem and saves nothing. `preview` and `test` (to the user's own address) take the same flags, so try a change before saving: a save is live at once.
+- Pass the version `show` prints as `--base V`. `stale_base`: someone saved since, so `show` again and redo the change. Resetting to yard's own is dashboard only.
+- MCP: `list_notifications`, `get_notification`, `save_notification` (pass the `version` read as `base_version`; with none, it creates a custom notification). Previews, tests, deleting, History and the sender are the CLI's.
+- Docs: https://docs.yard.sh/v1/platform/getting-started/yard-cli/notifications.md, https://docs.yard.sh/v1/platform/notifications/emails.md (what a save refuses).
 
 ## Maintenance
 
