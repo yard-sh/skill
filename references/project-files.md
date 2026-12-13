@@ -30,7 +30,10 @@ The working directory contract and how it syncs with a release. Docs: https://do
   "products": [{ "key": "gems", "name": "500 Gems", "type": "consumable", "price_cents": 499, "requires": ["base"], "icon": ".yard/products/gems.png" }],
   "downloads": {
     "buttons": [{ "condition": "ends_with", "value": ".dmg", "label": "Download for Mac" }],
-    "access": [{ "condition": "has_extension", "value": "dmg", "tiers": ["base"], "products": [] }]
+    "access": [
+      { "condition": "has_extension", "value": "dmg", "tiers": ["base"], "products": [] },
+      { "condition": "starts_with", "value": "beta-", "signed_in": true }
+    ]
   }
 }
 ```
