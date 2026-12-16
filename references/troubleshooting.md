@@ -1,6 +1,6 @@
 # Troubleshooting index
 
-Symptom, what it means, and where the detail is. Branch on `error_code` when there is one; the CLI's own message usually names the fix. Install and sign-in problems: https://docs.yard.sh/v1/platform/getting-started/yard-cli.md.
+Symptom, what it means, and where the detail is. Branch on `error_code` when there is one; the CLI's own message usually names the fix. Install and sign-in problems: https://docs.yard.sh/v1/cli/getting-started/installation.md, https://docs.yard.sh/v1/cli/getting-started/signing-in.md.
 
 | Symptom | Meaning and fix |
 | --- | --- |
