@@ -1,6 +1,6 @@
 # Project templates
 
-A template is a public GitHub repository anyone can turn into their own Yard project in one click. The official ones are `github.com/yard-sh/yard-*`; `yard-sh/yard-hello-world` is the minimal example (one public service, a landing page, a free tier). The API behind it: https://docs.yard.sh/v1/api/projects/create-project-from-repo.md and https://docs.yard.sh/v1/api/projects/preview-project-from-repo.md.
+A template is a public GitHub repository anyone can turn into their own Yard project in one click. The official ones are `github.com/yard-sh/yard-*`; `yard-sh/yard-hello-world` is the minimal example (one public service, a landing page, a free tier).
 
 ## The Create in Yard button
 
