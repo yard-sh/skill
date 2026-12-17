@@ -1,32 +1,34 @@
 # Sandboxes
 
-A sandbox is an optional private copy of the project at `https://<team>.yard.sh/<slug>/@<name>/`, and on any domains added for it: its own page, services, database, secrets, rooms, simulated commerce, users and sign-in, serving whatever release it points at. Docs: https://docs.yard.sh/v1/platform/sandboxes/overview.md. A project starts with none; `max_sandboxes` caps them (Basic 1, Pro 10; `403 sandbox_limit_reached`). Code never goes to a sandbox: it goes to a release, and the sandbox is pointed at the release.
+A sandbox is an optional private copy of the project at `https://<team>.yard.sh/<slug>/@<name>/`, and on any domains added for it: its own page, services, database, secrets, rooms, simulated commerce, users and sign-in, serving the release its channel deploys. Docs: https://docs.yard.sh/v1/platform/sandboxes/overview.md. A project starts with none; `max_sandboxes` caps them (Basic 1, Pro 10; `403 sandbox_limit_reached`). Code never goes to a sandbox: it goes to a release in a channel, and the sandbox follows the channel.
 
 ## What serves where
 
-| State | Set by | Serves |
+The project and every sandbox always follow exactly one channel and serve the release it deploys; nothing else picks what they serve, so to try one release in a sandbox, give the sandbox a channel of its own. A channel deploys one release at a time:
+
+| Channel state | Set by | Deploys |
 | --- | --- | --- |
-| following a channel | `sandbox channel <name>`, `unpin` | the channel's newest published release; new releases take over |
-| rolled back | `sandbox rollback <release>` | that release until the next one lands in the channel |
-| pinned | `sandbox pin [release]`, `promote` | that release until `unpin` |
+| following its newest | the default, `channels unpin <channel>`, `channels deploy <its newest>` | its newest published release; each release published there takes over |
+| rolled back | `channels deploy <older release>` | that release until the next one is published there |
+| pinned | `channels pin <channel>` | the release it deployed when pinned, until `unpin` |
 
-Pin > rollback > channel. A new sandbox follows nothing and serves nothing until `channel` or `pin`. A rollback is refused (`409`) while pinned. Deploy status after a change: `queued` (a redeploy starts shortly), `deploying`, `failed` (the previous version keeps serving; the error is in the bundle, so fix it and push), or up to date.
+Pin > rollback > newest. Moving a release into a channel (`releases promote`, unarchive) never changes what it deploys, unless it deployed nothing: publish there, or `channels deploy` it. A change moves every follower of the channel at once, the project too when it follows it. `channels deploy` is refused (`409`) while the channel is pinned (releases.md). A new sandbox follows Production, so it serves what users get until `sandbox channel <name> --sandbox <sandbox>`. Deploy status after a change: `queued` (a redeploy starts shortly), `deploying`, `failed` (the previous version keeps serving; the error is in the bundle, so fix it and push), or up to date.
 
-Try a release before users see it, then ship it. This is the one recipe; publish defaults to Production, which the project follows, so the storefront is pinned first:
+Try a release before users see it, then ship it. This is the one recipe; it needs a second channel, so Pro (Basic has Production only):
 
 ```sh
-yard sandbox create preview                 # once
-yard sandbox pin                            # hold the storefront on what it serves now
-yard releases publish v1.4.0                # into Production; the project is pinned, so users see no change
-yard sandbox pin v1.4.0 --sandbox preview   # browse .../<slug>/@preview/, yard service logs --sandbox preview
-yard sandbox unpin                          # ships v1.4.0 (or yard sandbox rollback <old> if a bad one is already live)
+yard channels create Preview                       # once
+yard sandbox create preview                        # once; it starts on Production
+yard sandbox channel Preview --sandbox preview     # once; preview follows Preview
+yard releases publish v1.4.0 --channel Preview     # only preview serves it: browse .../<slug>/@preview/, yard service logs --sandbox preview
+yard channels deploy v1.4.0 --channel Production   # ships v1.4.0: it moves into Production, which deploys it
 ```
 
-Promotion (`yard sandbox promote preview`) pins the project to what the sandbox serves; data and secrets never move.
+Shipping moves the release out of Preview (a release is in one channel at a time), so preview falls back to Preview's previous release, or nothing; data and secrets never move. A bad release already live: `yard channels deploy <older> --channel Production` rolls Production back until its next release (releases.md).
 
 ## Visibility and commerce
 
-- Private (the default) admits only members of the owning team, any role, by the team access signing in gives their browser, which survives signing out on the project and ends within a minute of signing out at yard.sh (yard-auth.md); everyone else signed in is sent to a Team only page on yard.sh. `yard sandbox visibility public --sandbox <name>` opens it to anyone with the URL, but only while the project itself is public and past draft. Visibility holds on its domains too. Without `--sandbox`, `visibility private` hides the project itself from strangers (the launch stage is separate, projects.md).
+- Private (the default) admits only members of the owning team, any role, by the team access signing in gives their browser, which survives signing out on the project and ends within a minute of signing out at yard.sh (yard-auth.md); everyone else signed in is sent to a Team only page on yard.sh. `yard sandbox visibility public --sandbox <name>` opens it to anyone with the URL, but only while the project itself is public and past draft, and never while it follows the project's own channel: anyone could make a free simulated purchase there, and its keys would download what the project sells. So making a sandbox public on the project's channel, moving a public sandbox onto it, moving the project onto a public sandbox's channel, and a channel delete that would put them together are each refused (`409`); give the sandbox another channel first. Visibility holds on its domains too. Without `--sandbox`, `visibility private` hides the project itself from strangers (the launch stage is separate, projects.md).
 - Commerce is simulated: checkouts, trials, subscriptions (renewing on schedule), license keys, coupon redemptions and gifts all happen, no card is charged, no money moves, and amounts are computed as a real sale's would be. The team's books (`yard users`, `yard transactions`, earnings, payouts) never include it; a sandbox's commerce is on that sandbox's dashboard pages. Payout setup is not required.
 - Notifications: a sandbox sends everything the project sends, email, in-app and push, to its users and to the team, so the team can test what users will get. Every email's subject and every in-app and push title starts with `[<name>] `; emails about a charge or refund say "Test purchase in the <name> sandbox. Nothing was charged."; their links go to the project's Library page at yard.sh with the sandbox named, which shows that sandbox's purchases. With the sandbox's Project Accounts switch on, yard's emails to its users are the sandbox's own (yard-auth.md); off, they come from yard's address. Email to people with no yard account (project accounts, gift recipients) is capped at 20 an hour per sandbox, and the rest that hour is dropped. Docs: https://docs.yard.sh/v1/platform/sandboxes/overview.md, section Notifications.
 - A sandbox's license keys validate only when the request names the sandbox (license-keys.md). Consumables bought there are fulfilled there and refunded after 3 days unfulfilled, like real ones.
@@ -44,6 +46,6 @@ A sandbox is a full copy of the project's sign-in, so test sign-in there exactly
 
 ## Commands
 
-`visibility`, `channel`, `rollback`, `pin` and `unpin` act on the project itself unless `--sandbox <name>`; `create <name>` (2-60 letters, digits and hyphens, starting with a letter), `rename <name> <new-name>` (its `yard.sh` URLs change; its users, domains and sign-in address stay), `delete <name>` and `promote <from> [--to <sandbox>]` name the sandbox. All take `--project`, `--dir` and `--json`; a release is a tag or UUID.
+`visibility` and `channel <channel>` act on the project itself unless `--sandbox <name>`; `create <name>` (2-60 letters, digits and hyphens, starting with a letter), `rename <name> <new-name>` (its `yard.sh` URLs change; its users, domains and sign-in address stay) and `delete <name>` name the sandbox. All take `--project`, `--dir` and `--json`. Choosing what a channel deploys is `yard channels` (releases.md).
 
-`yard sandbox list --json`: `{ project: {...}, sandboxes: [...] }`, each with `slug`, `visibility`, `channel`, `pinned_release_id`, `rollback_release_id`, `serving_release`, `releases`, `deploy_status` (`up_to_date`, `queued`, `deploying`, `failed`; after `up_to_date` a service added, removed or moved can take about a minute more to answer that way at its URL everywhere), `deploy_error`, `page_url`, `services[] { name, url }` and `project_accounts_enabled`. `rollback`, `pin`, `unpin` and `promote` answer `{ release_id, version, action, artifacts }` plus `"project": "<slug>"` or `"sandbox": "<name>"`.
+`yard sandbox list --json`: `{ project: {...}, sandboxes: [...] }`, each with `slug`, `visibility`, `channel`, `channel_pinned`, `serving_release`, `releases`, `deploy_status` (`up_to_date`, `queued`, `deploying`, `failed`; after `up_to_date` a service added, removed or moved can take about a minute more to answer that way at its URL everywhere), `deploy_error`, `page_url`, `services[] { name, url }` and `project_accounts_enabled`.

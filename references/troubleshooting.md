@@ -24,7 +24,7 @@ Symptom, what it means, and where the detail is. Branch on `error_code` when the
 | `the server code didn't build`, a deploy failed naming a file and line | Fix that file: imports are relative paths between `_service.ts`/`_service.js` and `_server/`, never a public file or a package (bundle a package into `_server/`); `yard service check` lists every problem (services.md) |
 | `a service runs one entry` | Keep either `_service.ts` or `_service.js`, not both; files under `_server/` also need one of them (services.md) |
 | `port 9875 is in use`, "another 'yard dev' is already running" | `--port <n>`, or stop the other session (one per working copy) (local-dev.md) |
-| `yard dev`: the runtime download did not verify, or fails to start | Rerun; delete `~/.yard/runtime/` if it persists. Linux needs glibc 2.35+, macOS 13.5+; otherwise test in a sandbox with the pin-first recipe (sandboxes.md) |
+| `yard dev`: the runtime download did not verify, or fails to start | Rerun; delete `~/.yard/runtime/` if it persists. Linux needs glibc 2.35+, macOS 13.5+; otherwise test in a sandbox with the preview recipe (sandboxes.md) |
 | `yard dev --json` exits with no event | A fatal refusal prints `Error: ...` on stderr; read it (local-dev.md) |
 | A room still runs the old code after publishing | Rooms move to new code seconds to minutes after the service; connections end and clients reconnect; add fallbacks for new message fields (rooms.md) |
 | `license_not_found` for a key bought in a sandbox | Validate and deactivate find sandbox keys only when the body names the sandbox (license-keys.md) |

@@ -92,9 +92,9 @@ Open only the files whose row the task matches, usually one or two. Each file's 
 | products.md | add-ons, DLC, consumables, add-on subscriptions, holdings, fulfillment, giving a product to a user | projects products, users products |
 | checkout.md | buy or trial links, pay.yard.sh parameters, return_to, the payouts gate, price order, buying with a project account or signed out, sign in required for purchases | |
 | license-keys.md | license keys, device activations, validating a key from shipped software | projects edit |
-| releases.md | publishing a version, channels, rollback, download buttons, download access, public files, storage, GitHub sync | releases, channels, github |
+| releases.md | publishing a version, channels, deploying, rolling back or pinning a channel's release, download buttons, download access, public files, storage, GitHub sync | releases, channels, github |
 | updates.md | an app's updater, the update endpoints, beta channels | |
-| sandboxes.md | testing a release or purchase privately, preview, pin, promote, deploy status | sandbox |
+| sandboxes.md | testing a release or purchase privately, preview, what serves where, deploy status | sandbox |
 | landing-pages.md | the landing page (the service at `/`), data-yard, window.yard, ownership, custom domains | init --page |
 | domains.md | custom domains, a domain's DNS records, the primary domain, sending email from a domain (DKIM, SPF) | domains |
 | services.md | hosted backend, server code (_service.ts/_service.js, _server/, TypeScript), static services, routes, files, secrets, logs, custom domains for a path or a redirect | service |
