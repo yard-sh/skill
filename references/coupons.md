@@ -1,6 +1,6 @@
 # Coupons
 
-Discount codes owned by the team and applied to tiers at checkout. Docs: https://docs.yard.sh/v1/platform/projects/coupons.md (rules), https://docs.yard.sh/v1/cli/commands/coupons.md (every flag and sort). Needs `.team_permissions.coupons` (`403 upgrade_required` otherwise).
+Discount codes owned by the team and applied to tiers at checkout. Docs: https://docs.yard.sh/v1/platform/projects/coupons.md (rules). Every flag and sort: `yard coupons <command> --help`. Needs `.team_permissions.coupons` (`403 upgrade_required` otherwise).
 
 - `code`: upper-cased with spaces removed, then 4-50 letters, digits, `-` or `_`. `discount_type` is `percentage` (1-100) or `fixed_amount`. In a spec `discount_value` is a percent or **cents**; the flags take `--percent 20` or `--amount 5` (**dollars**).
 - `scope`: `all_projects` (future ones included) or `specific_projects` (`project_ids`, or `--projects <slugs>`). `max_uses` counts across all users (`null` means unlimited). `subscription_duration`: `once` (first payment, the default) or `forever`.

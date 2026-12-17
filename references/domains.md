@@ -1,6 +1,6 @@
 # Custom domains
 
-A project's or sandbox's own domains and their email sending. The MCP tools `list_domains` and `change_domain`, or `yard domains`, do all the Domains page does. Docs: https://docs.yard.sh/v1/platform/storefront/custom-domain.md (what each domain serves), https://docs.yard.sh/v1/cli/commands/domains.md (every flag).
+A project's or sandbox's own domains and their email sending. The MCP tools `list_domains` and `change_domain`, or `yard domains`, do all the Domains page does. Docs: https://docs.yard.sh/v1/platform/storefront/custom-domain.md (what each domain serves). Every flag: `yard domains <command> --help`.
 
 - Who: only the owner or admin role, reads included. Adding, changing and checking also need `.team_permissions.custom_domains` (Pro); removing and turning email off don't. No API key reaches domains.
 - MCP: `list_domains` lists the team's (`project`, `sandbox` narrow it); with `hostname` it reads one in full: status, the DNS records still needed, email sending and its records. `change_domain` takes `project`, `hostname` and an `action`: `add` (`path`, default `/`, the primary; or `redirect`; or `hosted_elsewhere`; `sandbox`), `set_path`, `set_redirect`, `make_primary`, `check`, `remove`, `email_setup`, `email_check`, `email_off`. It answers with the records still needed.

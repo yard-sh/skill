@@ -1,6 +1,6 @@
 # Projects
 
-Creating, linking and editing a project, and launch stages. Docs: https://docs.yard.sh/v1/platform/projects/overview.md (settings, launch stages), https://docs.yard.sh/v1/cli/commands/all-commands.md (init modes). Pricing: pricing.md. Files: project-files.md. Who may view it: sandboxes.md.
+Creating, linking and editing a project, and launch stages. Docs: https://docs.yard.sh/v1/platform/projects/overview.md (settings, launch stages). Init modes: `yard init --help`. Pricing: pricing.md. Files: project-files.md. Who may view it: sandboxes.md.
 
 ## yard init
 

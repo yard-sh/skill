@@ -1,6 +1,6 @@
 # Project files: settings.json, push, pull, status
 
-The working directory contract and how it syncs with a release. Docs: https://docs.yard.sh/v1/cli/commands/all-commands.md (sections "Project files" and "When the release changed too"), https://docs.yard.sh/v1/guides/landing-pages/publishing-with-an-ai-agent.md (the whole loop, with push's `--json`).
+The working directory contract and how it syncs with a release. Docs: https://docs.yard.sh/v1/guides/landing-pages/publishing-with-an-ai-agent.md (the whole loop, with push's `--json`). The sync rules in full: `yard push --help` and `yard pull --help`.
 
 ## Layout
 

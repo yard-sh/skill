@@ -1,6 +1,6 @@
 # The yard CLI
 
-The tool itself: install, sign-in, the conventions every command follows, account and team, notifications, maintenance. Every command, grouped by feature: https://docs.yard.sh/v1/cli/commands/all-commands.md. Install, updating, uninstalling: https://docs.yard.sh/v1/cli/getting-started/installation.md. Sign-in: https://docs.yard.sh/v1/cli/getting-started/signing-in.md. The conventions: https://docs.yard.sh/v1/cli/getting-started/conventions.md. Each feature's own commands are in that feature's reference file (SKILL.md table).
+The tool itself: install, sign-in, the conventions every command follows, account and team, notifications, maintenance. Every command: `yard help`, and `yard <command> --help` for one command's arguments, flags, examples and spec shape. Install, updating, uninstalling: https://docs.yard.sh/v1/cli/getting-started/installation.md. Sign-in: https://docs.yard.sh/v1/cli/getting-started/signing-in.md. The conventions: https://docs.yard.sh/v1/cli/getting-started/commands.md. Each feature's own commands are in that feature's reference file (SKILL.md table).
 
 ## Install and sign in
 
@@ -32,7 +32,7 @@ The tool itself: install, sign-in, the conventions every command follows, accoun
 - Parts go by file: `--html F|-`, `--text F|-`, `--subject S`; `show <id> --html` prints one part raw, `--starter` yard's own. A custom notification's variables: `--variable name=desc` (repeat; replaces the list), `--add-variable`, `--remove-variable name`. Parts and variables are checked together in one save; a refusal prints each problem and saves nothing. `preview` and `test` (to the user's own address) take the same flags, so try a change before saving: a save is live at once.
 - Pass the version `show` prints as `--base V`. `stale_base`: someone saved since, so `show` again and redo the change. Resetting to yard's own is dashboard only.
 - MCP: `list_notifications`, `get_notification`, `save_notification` (pass the `version` read as `base_version`; with none, it creates a custom notification). Previews, tests, deleting, History and the sender are the CLI's.
-- Docs: https://docs.yard.sh/v1/cli/commands/notifications.md, https://docs.yard.sh/v1/platform/notifications/emails.md (what a save refuses).
+- Every flag: `yard notifications <command> --help`. Docs: https://docs.yard.sh/v1/platform/notifications/emails.md (what a save refuses).
 
 ## Maintenance
 
