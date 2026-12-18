@@ -16,7 +16,7 @@ The skill is deliberately short. Each file holds the facts an agent needs to pic
   - `products.md`: add-ons, consumables and add-on subscriptions, holdings, fulfillment
   - `checkout.md`: the hosted checkout URL and its parameters, the return flow, the payouts gate
   - `license-keys.md`: license keys, device activations, validation
-  - `releases.md`: releases, channels, current releases, rollback and pinning, download buttons, GitHub sync
+  - `releases.md`: releases, channels, current releases, promoting, moving and pinning, download buttons, GitHub sync
   - `updates.md`: the update server for installed software
   - `sandboxes.md`: sandboxes, what serves where, simulated commerce
   - `landing-pages.md`: landing pages and `window.yard`

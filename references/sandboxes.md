@@ -4,15 +4,17 @@ A sandbox is an optional private copy of the project at `https://<team>.yard.sh/
 
 ## What serves where
 
-The project and every sandbox always follow exactly one channel and serve its current release; nothing else picks what they serve, so to try one release in a sandbox, give the sandbox a channel of its own. A channel has one current release at a time:
+The project and every sandbox always follow exactly one channel and serve its current release; nothing else picks what they serve, so to try one release in a sandbox, give the sandbox a channel of its own. A channel stores one current release at a time:
 
-| Channel state | Set by | Current release |
-| --- | --- | --- |
-| following its newest | the default, `channels unpin <channel>`, `channels set-current <its newest>` | its newest published release; each release published there takes over |
-| rolled back | `channels set-current <older release>` | that release until the next one is published there |
-| pinned | `channels pin <channel>` | the one current when pinned, until `unpin` |
+| Changes the current release | Current release after |
+| --- | --- |
+| publishing there, or a GitHub sync | the new release, when it is newer by publish date and the channel is not pinned; otherwise it waits in the channel |
+| `releases promote <tag> [--channel <channel>]` | that release, an older one included, until a newer one is published there or another is promoted; refused (`409`) while the channel is pinned |
+| the current release leaving (moved, promoted into another channel, archived, deleted) | the channel's newest remaining release |
+| `channels pin <channel>` | unchanged, and held: new releases wait, and the pinned release can't leave |
+| `channels unpin <channel>` | unchanged: it only removes the pin |
 
-Pin > rollback > newest. Moving a release into a channel (`releases promote`, unarchive) never changes its current release, unless it had none: publish there, or `channels set-current` it. A change moves every follower of the channel at once, the project too when it follows it. `channels set-current` is refused (`409`) while the channel is pinned (releases.md). A new sandbox follows Production, so it serves what users get until `sandbox channel <name> --sandbox <sandbox>`. Deploy status after a change: `queued` (a redeploy starts shortly), `deploying`, `failed` (the previous version keeps serving; the error is in the bundle, so fix it and push), or up to date.
+Moving a release into a channel (`releases move`, unarchive) never changes its current release, unless it had none: publish there, or `releases promote` it. A change moves every follower of the channel at once, the project too when it follows it (releases.md). A new sandbox follows Production, so it serves what users get until `sandbox channel <name> --sandbox <sandbox>`. Deploy status after a change: `queued` (a redeploy starts shortly), `deploying`, `failed` (the previous version keeps serving; the error is in the bundle, so fix it and push), or up to date.
 
 Try a release before users see it, then ship it. This is the one recipe; it needs a second channel, so Pro (Basic has Production only):
 
@@ -21,10 +23,10 @@ yard channels create Preview                            # once
 yard sandbox create preview                             # once; it starts on Production
 yard sandbox channel Preview --sandbox preview          # once; preview follows Preview
 yard releases publish v1.4.0 --channel Preview          # only preview serves it: browse .../<slug>/@preview/, yard service logs --sandbox preview
-yard channels set-current v1.4.0 --channel Production   # ships v1.4.0: it moves into Production and becomes its current release
+yard releases promote v1.4.0 --channel Production       # ships v1.4.0: it moves into Production and becomes its current release
 ```
 
-Shipping moves the release out of Preview (a release is in one channel at a time), so preview falls back to Preview's previous release, or nothing; data and secrets never move. A bad release already live: `yard channels set-current <older> --channel Production` rolls Production back until its next release (releases.md).
+Shipping moves the release out of Preview (a release is in one channel at a time), so preview falls back to Preview's newest remaining release, or nothing; data and secrets never move. A bad release already live: `yard releases promote <older> --channel Production` makes the older one current until a newer release is published there or another is promoted (releases.md).
 
 ## Visibility and commerce
 
@@ -46,6 +48,6 @@ A sandbox is a full copy of the project's sign-in, so test sign-in there exactly
 
 ## Commands
 
-`visibility` and `channel <channel>` act on the project itself unless `--sandbox <name>`; `create <name>` (2-60 letters, digits and hyphens, starting with a letter), `rename <name> <new-name>` (its `yard.sh` URLs change; its users, domains and sign-in address stay) and `delete <name>` name the sandbox. All take `--project`, `--dir` and `--json`. Choosing a channel's current release is `yard channels` (releases.md).
+`visibility` and `channel <channel>` act on the project itself unless `--sandbox <name>`; `create <name>` (2-60 letters, digits and hyphens, starting with a letter), `rename <name> <new-name>` (its `yard.sh` URLs change; its users, domains and sign-in address stay) and `delete <name>` name the sandbox. All take `--project`, `--dir` and `--json`. Choosing a channel's current release is `yard releases promote`, and pinning it `yard channels` (releases.md).
 
 `yard sandbox list --json`: `{ project: {...}, sandboxes: [...] }`, each with `slug`, `visibility`, `channel`, `channel_pinned`, `serving_release`, `releases`, `deploy_status` (`up_to_date`, `queued`, `deploying`, `failed`; after `up_to_date` a service added, removed or moved can take about a minute more to answer that way at its URL everywhere), `deploy_error`, `page_url`, `services[] { name, url }` and `project_accounts_enabled`.
