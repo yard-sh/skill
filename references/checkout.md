@@ -6,7 +6,7 @@ Yard's hosted checkout at `pay.yard.sh`; Yard is the merchant of record. Docs: h
 
 | Param | Meaning |
 | --- | --- |
-| `tier` | tier id or key (never a name); omit for the default tier |
+| `tier` | the tier's key (never its name); omit for the default tier |
 | `product` | a product key, instead of `tier` |
 | `quantity` | seats for a `per_seat` tier (kept within its range; other tiers always buy 1), or 1-99 of a consumable |
 | `interval` | `monthly` or `yearly` for subscription tiers and products (`month`, `year`, `annual`, `annually` accepted) |

@@ -11,7 +11,7 @@ Tiers decide what a buyer pays and how seats are counted. Docs: https://docs.yar
 - `key` (`pro`, `team-5-pack`: up to 64 lowercase letters, digits, `-` and `_`, starting with a letter or digit) is the tier's identity across releases and pricing revisions; `name` is display text and may change freely. A different key is a different tier: holders and subscribers stay with the old key.
 - Always write `key`. A tier without one takes the key its name was last published with, else a key derived from the name, so a rename without a key becomes a new tier.
 - A published tier's key is fixed: `yard projects tiers edit` and the dashboard refuse to change it. Add a tier under the new key and `rm` the old one instead.
-- Tier ids change with every pricing revision, so code matches on keys: `X-Yard-Tier-Key` in services (yard-auth.md), `tier_key` on webhooks and in `window.yard.ownership()`, `?tier=` at checkout (id or key, never a name).
+- A key is how everything outside Yard names a tier; tier ids are internal and change with every pricing revision. Code matches on keys: `X-Yard-Tier-Key` in services (yard-auth.md), `tier_key` in the REST API, on webhooks and in `window.yard.ownership()`, `?tier=` at checkout and `data-tier` on a landing page (a key, never a name).
 - Products can name tiers they require by key, and a required tier cannot be removed until the requirement is dropped (products.md). Products that require none need no tiers at all.
 - Download access rules (`downloads.access`, releases.md) can link files to tiers by key or to any tier; a tier a rule names cannot be removed until the rule no longer names it.
 

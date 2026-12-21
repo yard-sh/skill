@@ -13,7 +13,7 @@ The endpoint reference is online and generated from the API, so this file names 
 
 ## Addressing
 
-Base `https://api.yard.sh`. Integration endpoints name a project by the owning **team's** username (`yard team --json` `.active_team.username`), which routinely differs from the signed-in user's, and the project's slug. Management endpoints name it by its UUID (`yard projects show <slug> --json | jq -r .id`). Each endpoint's address is on its docs page.
+Base `https://api.yard.sh`. Every endpoint about a project names the owning **team** and the project: the team by its username (`yard team --json` `.active_team.username`, which routinely differs from the signed-in user's) or id, and the project by its slug or id (`yard projects show <slug> --json | jq -r .id`). Team-wide endpoints name the team alone. Software shipped to users builds in both ids (`yard team --json` `.active_team_id` and the project's `.id`), which never change, since a renamed team or project would break an address built from names. Tiers are named by key, never by id (pricing.md). Each endpoint's address is on its docs page.
 
 ## Credentials
 

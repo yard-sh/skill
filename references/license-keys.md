@@ -10,7 +10,7 @@ Keys minted at purchase that shipped software validates. Docs: https://docs.yard
 
 ## Validating
 
-Validate with an API key holding `licenses:validate` (plus `licenses:activate` when the check names a device), sending the project's id (`yard projects show <slug> --json | jq -r .id`), the key, and optionally a device and a sandbox. The project's id keeps a key bought for another project from validating (`license_not_for_project`). The call and its fields: https://docs.yard.sh/v1/api/licenses/validate-license.md. Letter case and surrounding spaces in the key are ignored.
+Validate with an API key holding `licenses:validate` (plus `licenses:activate` when the check names a device), at the address that names the team (its username or id) and the project (its slug or id), sending the key, and optionally a device and a sandbox. The project the address names keeps a key bought for another project from validating (`license_not_for_project`). An installed app keeps the address it was built with, so it builds in both ids, which never change: the team's is `.active_team_id` from `yard team --json` and the project's `.id` from `yard projects show <slug> --json`; names would break it on a rename. The call and its fields: https://docs.yard.sh/v1/api/licenses/validate-license.md. Letter case and surrounding spaces in the key are ignored.
 
 - Only a `200` answers for the key: `valid: true`, or `valid: false` with an `error_code` to branch on (never match the message). `401` and `403` are about the team's API key or plan and `429` and `5xx` are transient, so shipped software keeps its last answer rather than locking the user out. `license_validation_disabled` means the team's plan no longer includes keys, not that the user's key is bad.
 - Activations: only a validate that names a device counts against `max_activations`. A new device is refused once every slot is used, a known device keeps validating, and a validate without a device checks the key alone, so name it on every check. Deactivating a device frees a slot (https://docs.yard.sh/v1/api/licenses/deactivate-device.md); users also manage devices from their Library.
@@ -22,9 +22,9 @@ Validate with an API key holding `licenses:validate` (plus `licenses:activate` w
 ```sh
 yard sandbox create staging                       # inherits the project's license settings
 yard keys create --spec - --json <<<'{"name":"local-validate","scopes":["licenses:validate","licenses:activate"]}'   # capture .key
-PROJECT_ID=$(yard projects show <slug> --json | jq -r .id)
+TEAM=$(yard team --json | jq -r .active_team.username)
 # Buy the project inside the sandbox from its checkout page (simulated, no card), then
-# validate the key with $YARD_API_KEY, $PROJECT_ID, the sandbox "staging" and a device id
-# such as "laptop-42", as validate-license.md shows.
+# validate the key with $YARD_API_KEY at the address naming $TEAM and <slug>, the sandbox
+# "staging" and a device id such as "laptop-42", as validate-license.md shows.
 yard sandbox delete staging --yes                 # keys and activations go with it
 ```
