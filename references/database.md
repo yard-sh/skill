@@ -1,6 +1,6 @@
 # Database (Yard DB)
 
-Every project and every sandbox has its own SQLite-compatible database, shared by all services there that set `database_access: true` (services.md), as `env.DB`. Docs: https://docs.yard.sh/v1/platform/database/overview.md (migrations, failures, the SQL dialect, lifecycle, the dashboard console).
+Every project and every sandbox has its own SQLite-compatible database, shared by all services there that set `database_access: true` (services.md), as `env.DB`. Docs: https://docs.yard.sh/platform/database/overview.md (migrations, failures, the SQL dialect, lifecycle, the dashboard console).
 
 ```js
 const stmt = env.DB.prepare("SELECT * FROM notes WHERE user_id = ?1").bind(user);
@@ -11,7 +11,7 @@ await env.DB.batch([stmt1, stmt2]);     // the only atomic multi-statement write
 ```
 
 - SQLite SQL, `RETURNING` and `INSERT ... ON CONFLICT DO UPDATE` included; the dialect notes are on the docs page. Store times as integer milliseconds (`Date.now()`). Tables starting with `_` are Yard's (`_yard_migrations`, `_cf_KV`): leave them alone.
-- Inspect with `yard db query "<sql>" [--file <path>] [--sandbox <name>] --json` (up to 10,000 bytes of SQL, no bind parameters, results truncated at 1000 rows). Automation uses https://docs.yard.sh/v1/api/services/query-database.md with `db:query`.
+- Inspect with `yard db query "<sql>" [--file <path>] [--sandbox <name>] --json` (up to 10,000 bytes of SQL, no bind parameters, results truncated at 1000 rows). Automation uses https://docs.yard.sh/api/services/query-database.md with `db:query`.
 
 ## Migrations
 

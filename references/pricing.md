@@ -1,6 +1,6 @@
 # Pricing tiers
 
-Tiers decide what a buyer pays and how seats are counted. Docs: https://docs.yard.sh/v1/platform/projects/pricing.md (models, seats, volume discounts, trials, gifts, price rules). Tier features are plan-gated on the team: read `yard me --json` `.team_permissions` (`max_pricing_tiers`, `seat_based_pricing`, free trials); a refusal about tiers is a plain `400` naming the rule, not `upgrade_required`.
+Tiers decide what a buyer pays and how seats are counted. Docs: https://docs.yard.sh/platform/projects/pricing.md (models, seats, volume discounts, trials, gifts, price rules). Tier features are plan-gated on the team: read `yard me --json` `.team_permissions` (`max_pricing_tiers`, `seat_based_pricing`, free trials); a refusal about tiers is a plain `400` naming the rule, not `upgrade_required`.
 
 ## Tier fields
 
@@ -25,7 +25,7 @@ Tiers decide what a buyer pays and how seats are counted. Docs: https://docs.yar
 
 - Trials are per tier (`free_trial`), never per project (a project-level field is rejected). A trial starts only when the project is public and in `early_access` or `published`; in a sandbox, at any stage. `requires_card` on a subscription tier collects a card and converts when the trial ends. A trial, or a subscription still in one, never counts as holding the tier, so it allows no product purchase. Adjust a running trial with `yard transactions trial` (sales.md).
 - Gifts (`gift_enabled`): one-time tiers only, not plan-gated. The buyer enters a recipient email at checkout, the key is minted on activation, and a gift unactivated after 90 days is refunded. In a draft project's sandbox the recipient must be a team member.
-- Buyers find their projects, keys and subscriptions in the Library at yard.sh/library: https://docs.yard.sh/v1/platform/library/overview.md.
+- Buyers find their projects, keys and subscriptions in the Library at yard.sh/library: https://docs.yard.sh/platform/library/overview.md.
 
 ## yard projects tiers
 

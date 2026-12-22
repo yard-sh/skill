@@ -72,7 +72,7 @@ Then cover what the project type needs:
 
 ## Yard's MCP server
 
-When Yard's MCP tools are connected (`https://mcp.yard.sh/`), manage through them; they need no CLI install or `yard login`. The user approved them for one team, which sees each change as yours. `whoami` names the team and what its plan includes; connecting needs `.team_permissions.agent_access`. `yard dev` still needs the CLI. `read_yard_docs` reads the Platform pages of the docs; the REST reference is fetched from docs.yard.sh. Each tool has its page in the MCP docs: https://docs.yard.sh/v1/mcp/getting-started/introduction.md.
+When Yard's MCP tools are connected (`https://mcp.yard.sh/`), manage through them; they need no CLI install or `yard login`. The user approved them for one team, which sees each change as yours. `whoami` names the team and what its plan includes; connecting needs `.team_permissions.agent_access`. `yard dev` still needs the CLI. `read_yard_docs` reads the Platform pages of the docs; the REST reference is fetched from docs.yard.sh. Each tool has its page in the MCP docs: https://docs.yard.sh/mcp/getting-started/introduction.md.
 
 - Every change takes an optional `note`, a short summary the team reads beside the change.
 - A change to something that exists passes the `base_hash` you read for it (a file's `content_hash`, or one of the release's `versions` from `get_release`); a notification passes its `version` as `base_version`. `stale_base` means it changed since: read it again and redo the change.
