@@ -14,7 +14,7 @@ It opens the dashboard's create dialog on a preview of the repository (services,
 
 ## What the repository needs
 
-- Public, with at least one commit; submodules are not included. `.yard/settings.json` at the root (at most 16 KiB, `"version": 11`; an older file is refused, project-files.md); everything else is optional.
+- Public, with at least one commit; submodules are not included. `.yard/settings.json` at the root (at most 16 KiB, with a live `yard_version`, which the new project starts on; a file in an old layout is refused, project-files.md); everything else is optional.
 - Every declared service directory has files to deploy (a landing page is a service at `/`, usually static); every product `icon` exists (256x256, at most 1 MiB); a `migrations` block has `.sql` files. Files under the default `.yard/migrations/` count without a block. The creating team's plan limits apply (bundle sizes, project count, `service`, `service_rooms`, `yard_auth` for any non-public service).
 - Everything is validated before anything is created, so a broken template creates nothing.
 
