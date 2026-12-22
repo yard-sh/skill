@@ -17,7 +17,7 @@ Base `https://api.yard.sh`. Every endpoint about a project names the owning **te
 
 ## The Yard version
 
-Every call sends `Yard-Version: <version>`, the version of Yard the code is written for, whichever credential it uses. The call then keeps that version's behavior for at least 12 months. Without the header it gets the newest one, breaking changes included, and the header will be required: always write it into code that calls the API, shipped apps first, since an installed copy without it will be refused. Use the current version, which `yard --version` prints once the CLI is up to date, as a constant in the code, never looked up at run time. Only the addresses that answer a file don't need it. Docs: https://docs.yard.sh/v1/platform/getting-started/yard-versions.md, section Calls to the API.
+Every call sends `Yard-Version: <version>`, the version of Yard the code is written for, whichever credential it uses. The call then keeps that version's behavior for at least 12 months. A call without the header is refused (`400 yard_version_required`), an installed copy's too, so write it into all code that calls the API. Use the current version, which `yard --version` prints once the CLI is up to date, as a constant in the code, never looked up at run time. Only the addresses that answer a file don't need it. Docs: https://docs.yard.sh/v1/platform/getting-started/yard-versions.md, section Calls to the API.
 
 ## Credentials
 
