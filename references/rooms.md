@@ -35,7 +35,7 @@ export class Room {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
   async fetch(request) {
     if (request.headers.get("Upgrade") !== "websocket") return new Response("Expected a WebSocket", { status: 426 });
-    const user = request.headers.get("X-Yard-User-Id") ?? request.headers.get("X-Yard-Guest-Id") ?? "anonymous";
+    const user = request.headers.get("Yard-User-Id") ?? request.headers.get("Yard-Guest-Id") ?? "anonymous";
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server, [user]);           // hand the socket to Yard; the room may sleep between messages
     server.serializeAttachment({ user, joined: Date.now() });
@@ -64,7 +64,7 @@ const url = new URL("ws?room=lobby", location.href); url.protocol = url.protocol
 ## Connections and storage
 
 - `ctx.acceptWebSocket(ws, tags)` lets the room sleep with the socket open; never add `ws.addEventListener` to a held socket (events go to the class methods). Tags (at most 9; `ctx.getTags(ws)` also returns Yard's own `yard:connected:<ms>`) are for lookup with `ctx.getWebSockets(tag)`; attachments (`ws.serializeAttachment(value)`, `deserializeAttachment()`, a few hundred bytes) are per-connection state that survives a sleep.
-- Identity arrives on the upgrade request like any request (`X-Yard-User-Id`, `X-Yard-Guest-Id`, `X-Yard-Tier-Key`, `X-Yard-Sandbox`; yard-auth.md), and the service's `access` gates the upgrade, so `"access": "users"` keeps non-buyers out of every room with no code. A socket from a page on another host arrives signed out.
+- Identity arrives on the upgrade request like any request (`Yard-User-Id`, `Yard-Guest-Id`, `Yard-Tier-Key`, `Yard-Sandbox`; yard-auth.md), and the service's `access` gates the upgrade, so `"access": "users"` keeps non-buyers out of every room with no code. A socket from a page on another host arrives signed out.
 - To refuse with a reason (room full, game started): accept, send the reason, then close with a code of your own from 4000 to 4999; the client reads `event.code`. Yard closes every session after 24 hours with code 1000 and reason `Session limit reached`; clients reconnect.
 - Storage is per room, created on first use, no migrations: `ctx.storage.get/put/delete/list({ prefix, limit })` for structured values, `ctx.storage.sql.exec(sql, ...params)` returning a cursor (`.toArray()`, `.one()`), `ctx.storage.setAlarm(ts)`, `getAlarm()`, `deleteAlarm()` (one pending alarm per room). Keys starting with `__yard_` are Yard's (`__yard_user_alarm` shows in `list()` while an alarm is pending). A room cannot read another room's storage and the handler cannot read any of it: cross-room data goes through `env.DB`. Each sandbox has its own rooms.
 
