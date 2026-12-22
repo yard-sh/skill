@@ -4,7 +4,7 @@ Tiers decide what a buyer pays and how seats are counted. Docs: https://docs.yar
 
 ## Tier fields
 
-`key`, `name` (1-100, unique in the release, case-insensitive), `description` (up to 2000), `features` (up to 20 strings of up to 200 chars), `sort_order`, `price_cents` (`0` for a free one-time tier, else 300 to 1,000,000; subscription tiers are never free), `is_default` (exactly one per release; the first tier added is the default), `pricing_model` (`one_time` | `subscription`), `yearly_discount_percent` (subscriptions, 1-100), `seat_type`, `free_trial` (`enabled`, `days` 7-365, `requires_card`), `gift_enabled`. Pricing belongs to a release: the settings.json `pricing.tiers` block and `yard push` set the whole list (project-files.md); `yard projects tiers` edits one.
+`key`, `name` (1-100, unique in the release, case-insensitive), `description` (up to 2000), `features` (up to 20 strings of up to 200 chars), `position` (its place in the list, written by Yard), `price_cents` (`0` for a free one-time tier, else 300 to 1,000,000; subscription tiers are never free), `default` (exactly one per release; the first tier added is the default), `pricing_model` (`one_time` | `subscription`), `yearly_discount_percent` (subscriptions, 1-100), `seat_type`, `free_trial` (`enabled`, `days` 7-365, `requires_card`), `gift_enabled`. Pricing belongs to a release: the settings.json `pricing.tiers` block and `yard push` set the whole list (project-files.md); `yard projects tiers` edits one.
 
 ## Tier keys
 
@@ -32,6 +32,6 @@ Tiers decide what a buyer pays and how seats are counted. Docs: https://docs.yar
 Tiers are addressed by **key** only. Without `--release` the subcommands edit your open draft (or a new draft from the newest published release), which goes live with `yard releases publish`; `--release <tag|id>` edits a published release, live at once (subscribers on a changed subscription price get 30 days' notice). Inside a working copy a save also updates the local settings.json, merged by key.
 
 - `yard projects tiers <slug> [--release <tag|id>] --json`: the release's tiers as settings.json entries (`jq -r '.[].key'`).
-- `add <slug> --spec <file|->`: one tier entry; unknown fields are rejected. `is_default: true` demotes the current default.
+- `add <slug> --spec <file|->`: one tier entry; unknown fields are rejected. `default: true` demotes the current default.
 - `edit <slug> <key> --spec <file|->`: partial; present fields replace. `echo '{"free_trial":{"enabled":true,"days":14}}' | yard projects tiers edit my-app base --spec -`
 - `rm <slug> <key> [--yes] [--promote-default]`: refuses to remove the last tier, the default without `--promote-default`, or a tier a product requires. Existing purchases are unaffected.

@@ -14,11 +14,11 @@ The working directory contract and how it syncs with a release. Docs: https://do
 └── api/_service.ts                # one directory per service: entry, _server/, static files (services.md)
 ```
 
-`.yard/settings.json` (`"version": 10`). Every block is optional to read, but the files `yard init` and the server write list them all (except `auth`, below, and `downloads.access`, which `yard init` leaves out), empty or at their defaults, so a new file shows every field:
+`.yard/settings.json` (`"version": 11`). Every block is optional to read, but the files `yard init` and the server write list them all (except `auth`, below, and `downloads.access`, which `yard init` leaves out), empty or at their defaults, so a new file shows every field:
 
 ```json
 {
-  "version": 10,
+  "version": 11,
   "project_slug": "my-project",
   "ignore_files": ["*.bak", "drafts/**"],
   "services": [
@@ -26,7 +26,7 @@ The working directory contract and how it syncs with a release. Docs: https://do
     { "dir": "api", "name": "api", "url": "/api", "access": "authenticated", "database_access": true, "rooms": [] }
   ],
   "migrations": { "dir": ".yard/migrations" },
-  "pricing": { "tiers": [{ "key": "base", "name": "Base", "price_cents": 1900, "is_default": true, "pricing_model": "one_time" }] },
+  "pricing": { "tiers": [{ "key": "base", "name": "Base", "price_cents": 1900, "default": true, "pricing_model": "one_time" }] },
   "products": [{ "key": "gems", "name": "500 Gems", "type": "consumable", "price_cents": 499, "requires": ["base"], "icon": ".yard/products/gems.png" }],
   "downloads": {
     "buttons": [{ "condition": "ends_with", "value": ".dmg", "label": "Download for Mac" }],
@@ -47,7 +47,7 @@ The working directory contract and how it syncs with a release. Docs: https://do
 - `downloads.access` stands on its own inside the `downloads` block: present, a push or GitHub sync replaces the release's access rules with it, and `"access": []` removes them all, which makes every file public; absent, the release keeps its rules whatever the rest of the block says. So an older file, or one `yard init` wrote, never opens files up. `buttons` does not work this way: a `downloads` block without `buttons` removes the buttons. A release's stored settings.json written before access rules has no `access` until Yard next rewrites it (a dashboard edit, for example), so `yard pull` may bring one down without it, which still means "keep". Each tier and product a rule names must be in the same release (and the product not consumable), or the push is refused naming the rule; removing a tier or product a rule names is refused until the rule changes, so change both in the same file.
 - The file is parsed non-strictly by the CLI and the server: a misspelled or unknown key, a tier field included, is silently dropped (every `--spec` rejects unknown fields). Re-read the file after editing it.
 - A push sends settings.json first, in the same change as the other bundles; one the server refuses (`400` naming the field) lands nothing. The server rewrites each release's copy on dashboard edits, so `yard status` can show a config diff you did not make; `yard pull` merges it by top-level key.
-- A file older than version 10 is rejected by every `yard` command and by the server, naming the edit: declare the landing page as the services entry `{"name": "landing-page", "dir": ..., "url": "/"}` (`dir` is what its `landing_page` block named, `.yard/landing-page` without one), delete the block, set `"version": 10`. A `landing_page` block is rejected in any file. Retired layouts (a top-level `service` block, per-directory settings files, a `database` key, `objects`, a room `class`) are rejected with an error naming the edit: make it and retry.
+- A file older than version 11 is rejected by every `yard` command and by the server, naming the edit: on each entry of `pricing.tiers`, rename `is_default` to `default` and `sort_order` to `position`, then set `"version": 11`. A file older than version 10 must also declare the landing page as the services entry `{"name": "landing-page", "dir": ..., "url": "/"}` (`dir` is what its `landing_page` block named, `.yard/landing-page` without one) and delete the block. A `landing_page` block is rejected in any file. Retired layouts (a top-level `service` block, per-directory settings files, a `database` key, `objects`, a room `class`, a tier's `is_default` or `sort_order`) are rejected with an error naming the edit: make it and retry.
 
 ## Sync commands
 

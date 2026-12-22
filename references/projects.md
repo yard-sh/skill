@@ -24,7 +24,7 @@ Spec (only `title` and `tiers` are required):
     "key": "base",                  // stable identity: always set it (pricing.md)
     "name": "Base",                 // display only
     "price_cents": 1900,            // 0 (one-time tiers only) or 300..1000000
-    "is_default": true,             // exactly one
+    "default": true,                // exactly one
     "seat_type": "single",          // "single" | "fixed_pack" (seat_count >= 2) | "per_seat" (min_seats, max_seats, volume_brackets); seat-based is plan-gated
     "yearly_discount_percent": null, // subscription only, 1..100
     "free_trial": { "enabled": false, "days": 14, "requires_card": false }, // per tier; days 7..365, default 7
