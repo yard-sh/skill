@@ -17,7 +17,7 @@ On the service entry in `.yard/settings.json`: `"rooms": [{ "type": "Room", "bin
 | `fetch(request)` | the handler forwarded a request; return a `Response`, or a 101 carrying the client end of a `WebSocketPair` |
 | `webSocketMessage(ws, message)` | a held connection sent a `string` or `ArrayBuffer` |
 | `webSocketClose(ws, code, reason, wasClean)`, `webSocketError(ws, error)` | a held connection closed or failed |
-| `alarm()` | the time set with `ctx.storage.setAlarm(ts)` arrived; runs with no connections open; retried if it throws |
+| `alarm()` | the time set with `ctx.storage.setAlarm(ts)` arrived; runs with no connections open; tried again for about 2 minutes if it throws, then dropped |
 
 ```js
 export default {
@@ -75,4 +75,6 @@ const url = new URL("ws?room=lobby", location.href); url.protocol = url.protocol
 - New code reaches rooms after the rest of the service, within seconds to minutes; a room moves to the new version when it restarts, which ends its connections (storage is kept). Keep messages between page, service and rooms compatible across one release (add fields with a fallback) and judge a deploy by something the room sends, such as a version in its first message.
 - Removing an entry from `rooms` deletes every room of that type with its storage at the next deploy (`yard push` warns `room type X will be deleted with all its data`); renaming a type is a delete plus a create (rename `binding` to change the `env` name instead). A removed or renamed service leaves its rooms behind: kept 30 days on the project, deleted at once in a sandbox. Copy anything worth keeping into `env.DB` first.
 
-Common mistakes: ports or the `ws` package (nothing listens; a socket is accepted by returning a 101 from the room's `fetch`), polling `env.DB` for presence, fanning out from the fetch handler, state in instance fields, a root-absolute WebSocket URL, writing `env.DB` on every message (buffer in storage, flush from `alarm()`), one room for everything. `yard dev` runs rooms with the same contract (local-dev.md); hosted output is in `yard service logs`.
+Common mistakes: ports or the `ws` package (nothing listens; a socket is accepted by returning a 101 from the room's `fetch`), polling `env.DB` for presence, fanning out from the fetch handler, state in instance fields, a root-absolute WebSocket URL, writing `env.DB` on every message (buffer in storage, flush from `alarm()`), one room for everything. `yard dev` runs rooms with the same contract (local-dev.md); hosted output is in `yard service logs`, one room's with `--room <id>`.
+
+When a hosted room misbehaves: `yard service rooms list [<name or id>] [--window 7d]` finds it and marks rooms whose alarm has stopped; `yard service rooms get <name or id>` has its latest alarm runs and failures with what each threw, and `--live` its pending alarm, connections and how much it stores (that wakes it). Over MCP these are `list_rooms`, `get_room` and `get_service_logs` with `room_id`. An alarm that keeps throwing is dropped after about 2 minutes and nothing sets it again: catch errors inside `alarm()` and set the next one either way.
