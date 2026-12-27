@@ -25,7 +25,7 @@ The skill is deliberately short. Each file holds the facts an agent needs to pic
   - `database.md`: Yard DB and migrations
   - `rooms.md`: realtime rooms
   - `local-dev.md`: `yard dev`, personas, the control panel
-  - `webhooks.md`: webhook events and verification
+  - `webhooks.md`: setting up a webhook, its events and verification
   - `api.md`: where the REST reference lives, credentials and scopes, the `sandbox` parameter, custom notifications, errors
   - `sales.md`: users and transactions
   - `templates.md`: project templates and the Create in Yard button
