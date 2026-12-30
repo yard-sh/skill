@@ -43,7 +43,7 @@ Sign-in link for bob@example.com: http://localhost:9875/<slug>/login#yard_link=.
 Sign-in code for bob@example.com: 1234 5678
 ```
 
-When you run `yard dev` for the user, they may not see its output: give them the link and code, or point them to the panel's Sign-in links card, which lists both. With `--json`, read them from the `sign_in_link` event. To see the confirm step, open the link in a private window.
+When you run `yard dev` for the user, they may not see its output: give them the link and code, or point them to the Sign-in links card of the control panel, `http://localhost:9875/__yard/dev/`, which lists both. With `--json`, read them from the `sign_in_link` event. To see the confirm step, open the link in a private window.
 
 - Following the link signs the browser in as that address, a made-up user with no username whose id comes from the address, and leaves `yard_dev_team` alone, so a `team` persona keeps team access.
 - Every address gets a link and a code, the developer's own included, since nothing is looked up; on yard, yard's own mail (to a yard account's user who isn't moved) and a team's own mail without `{{code}}` carry no code (yard-auth.md, Project accounts).
