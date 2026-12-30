@@ -24,7 +24,7 @@ The skill is deliberately short. Each file holds the facts an agent needs to pic
   - `yard-auth.md`: sign-in headers, gated requests, the `__yard/*` endpoints, guests, clients outside yard (OpenID Connect at the project's own sign-in address), Bearer tokens at services, project accounts and their pages, on yard or on the team's own site, a project account's second step (authenticator apps and passkeys)
   - `database.md`: Yard DB and migrations
   - `rooms.md`: realtime rooms
-  - `local-dev.md`: `yard dev`, personas, the control panel
+  - `local-dev.md`: `yard dev`, personas, testing magic link sign-in, the control panel
   - `webhooks.md`: setting up a webhook, its events and verification
   - `api.md`: where the REST reference lives, credentials and scopes, the `sandbox` parameter, custom notifications, errors
   - `sales.md`: users and transactions
