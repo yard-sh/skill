@@ -11,6 +11,10 @@ The endpoint reference is online and generated from the API, so this file names 
 - Exact shapes: https://api.yard.sh/openapi.json (OpenAPI 3.1, about 550 KB: read `.paths | keys` or one path with `jq`).
 - Start here: https://docs.yard.sh/api/getting-started/introduction.md, https://docs.yard.sh/api/getting-started/authentication.md (scope catalog), https://docs.yard.sh/api/getting-started/error-handling.md.
 
+## SDKs
+
+In JavaScript, TypeScript or Rust, use the SDK over plain requests: it sends the Yard version, waits out rate limits and has a method for every endpoint, which the endpoint's page shows. `npm install @yard-sh/sdk` (https://docs.yard.sh/sdks/languages/javascript.md) or `cargo add yard-sdk` (https://docs.yard.sh/sdks/languages/rust.md).
+
 ## Addressing
 
 Base `https://api.yard.sh`. Every endpoint about a project names the owning **team** and the project: the team by its username (`yard team --json` `.active_team.username`, which routinely differs from the signed-in user's) or id, and the project by its slug or id (`yard projects show <slug> --json | jq -r .project_id`). Team-wide endpoints name the team alone. Software shipped to users builds in both ids (`yard team --json` `.active_team_id` and the project's `.project_id`), which never change, since a renamed team or project would break an address built from names. Tiers are named by key, never by id (pricing.md). Each endpoint's address is on its docs page.

@@ -10,6 +10,8 @@ Keys minted at purchase that shipped software validates. Docs: https://docs.yard
 
 ## Validating
 
+- In JavaScript, TypeScript or Rust, use the SDK's `checkLicense` / `check_license` (api.md, SDKs).
+
 Validate with an API key holding `licenses:validate` (plus `licenses:activate` when the check names a device), at the address that names the team (its username or id) and the project (its slug or id), sending the key, and optionally a device and a sandbox. The project the address names keeps a key bought for another project from validating (`license_not_for_project`). An installed app keeps the address it was built with, so it builds in both ids, which never change: the team's is `.active_team_id` from `yard team --json` and the project's `.project_id` from `yard projects show <slug> --json`; names would break it on a rename. The call and its fields: https://docs.yard.sh/api/licenses/validate-license.md. Letter case and surrounding spaces in the key are ignored.
 
 - Send `Yard-Version` with the check, built into the app like the ids (api.md, The Yard version).
