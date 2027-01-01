@@ -13,7 +13,7 @@ The endpoint reference is online and generated from the API, so this file names 
 
 ## SDKs
 
-In JavaScript, TypeScript or Rust, use the SDK over plain requests: it sends the Yard version, waits out rate limits and has a method for every endpoint, which the endpoint's page shows. `npm install @yard-sh/sdk` (https://docs.yard.sh/sdks/languages/javascript.md) or `cargo add yard-sdk` (https://docs.yard.sh/sdks/languages/rust.md).
+In JavaScript, TypeScript or Rust, use the SDK over plain requests: it sends the Yard version, waits out rate limits and has a method for every endpoint, which the endpoint's page shows. `npm install @yard-sh/sdk` (https://docs.yard.sh/sdks/javascript/overview.md) or `cargo add yard-sdk` (https://docs.yard.sh/sdks/rust/overview.md).
 
 ## Addressing
 
